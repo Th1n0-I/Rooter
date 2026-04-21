@@ -1,0 +1,10 @@
+^C:\USERS\THINO.IVARSSON\ROOTER\BUILD\CMAKEFILES\52651DF9157D03D889614EB68EABDA66\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/thino.ivarsson/Rooter -BC:/users/thino.ivarsson/Rooter/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/users/thino.ivarsson/Rooter/build/Rooter.slnx
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

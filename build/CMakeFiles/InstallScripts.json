@@ -1,0 +1,10 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/users/thino.ivarsson/Rooter/build/cmake_install.cmake",
+		"C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-build/cmake_install.cmake",
+		"C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-build/examples/cmake_install.cmake",
+		"C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-build/doc/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

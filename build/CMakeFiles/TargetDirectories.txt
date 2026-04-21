@@ -1,0 +1,15 @@
+C:/users/thino.ivarsson/Rooter/build/CMakeFiles/Rooter.dir
+C:/users/thino.ivarsson/Rooter/build/CMakeFiles/PACKAGE.dir
+C:/users/thino.ivarsson/Rooter/build/CMakeFiles/INSTALL.dir
+C:/users/thino.ivarsson/Rooter/build/CMakeFiles/ALL_BUILD.dir
+C:/users/thino.ivarsson/Rooter/build/CMakeFiles/ZERO_CHECK.dir
+C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-build/CMakeFiles/screen.dir
+C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-build/CMakeFiles/dom.dir
+C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-build/CMakeFiles/component.dir
+C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-build/CMakeFiles/PACKAGE.dir
+C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-build/CMakeFiles/INSTALL.dir
+C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-build/CMakeFiles/ALL_BUILD.dir
+C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-build/examples/CMakeFiles/PACKAGE.dir
+C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-build/examples/CMakeFiles/INSTALL.dir
+C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-build/doc/CMakeFiles/PACKAGE.dir
+C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-build/doc/CMakeFiles/INSTALL.dir

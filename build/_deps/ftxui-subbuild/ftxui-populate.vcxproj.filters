@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\users\thino.ivarsson\Rooter\build\_deps\ftxui-subbuild\CMakeFiles\e1b00af2b9860ac411fcdfd880570f0f\ftxui-populate-mkdir.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\users\thino.ivarsson\Rooter\build\_deps\ftxui-subbuild\CMakeFiles\e1b00af2b9860ac411fcdfd880570f0f\ftxui-populate-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\users\thino.ivarsson\Rooter\build\_deps\ftxui-subbuild\CMakeFiles\e1b00af2b9860ac411fcdfd880570f0f\ftxui-populate-update.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\users\thino.ivarsson\Rooter\build\_deps\ftxui-subbuild\CMakeFiles\e1b00af2b9860ac411fcdfd880570f0f\ftxui-populate-patch.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\users\thino.ivarsson\Rooter\build\_deps\ftxui-subbuild\CMakeFiles\e1b00af2b9860ac411fcdfd880570f0f\ftxui-populate-configure.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\users\thino.ivarsson\Rooter\build\_deps\ftxui-subbuild\CMakeFiles\e1b00af2b9860ac411fcdfd880570f0f\ftxui-populate-build.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\users\thino.ivarsson\Rooter\build\_deps\ftxui-subbuild\CMakeFiles\e1b00af2b9860ac411fcdfd880570f0f\ftxui-populate-install.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\users\thino.ivarsson\Rooter\build\_deps\ftxui-subbuild\CMakeFiles\e1b00af2b9860ac411fcdfd880570f0f\ftxui-populate-test.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\users\thino.ivarsson\Rooter\build\_deps\ftxui-subbuild\CMakeFiles\6cdf7839971ddaed81d687f307827848\ftxui-populate-complete.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\users\thino.ivarsson\Rooter\build\_deps\ftxui-subbuild\CMakeFiles\3669ff26625cb5c1a784097410c916f4\ftxui-populate.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\thino.ivarsson\Rooter\build\_deps\ftxui-subbuild\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\users\thino.ivarsson\Rooter\build\_deps\ftxui-subbuild\CMakeFiles\ftxui-populate" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{8430EC71-7BF3-3BFB-A7F4-1F86340A6122}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

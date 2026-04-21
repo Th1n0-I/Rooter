@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Solution>
+	<Configurations>
+		<BuildType Name="Debug"/>
+		<BuildType Name="Release"/>
+		<BuildType Name="MinSizeRel"/>
+		<BuildType Name="RelWithDebInfo"/>
+		<Platform Name="x64"/>
+	</Configurations>
+	<Project Path="ALL_BUILD.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="6d532422-b269-34da-a78a-a316ca79ba03" DefaultStartup="true">
+		<BuildDependency Project="Rooter.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="_deps/ftxui-build/component.vcxproj"/>
+		<BuildDependency Project="_deps/ftxui-build/dom.vcxproj"/>
+		<BuildDependency Project="_deps/ftxui-build/screen.vcxproj"/>
+	</Project>
+	<Project Path="INSTALL.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="8c5f26a7-0e59-3fbf-8c52-5ef3b62e25fe">
+		<BuildDependency Project="ALL_BUILD.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<Build Solution="Debug|*" Project="false"/>
+		<Build Solution="Release|*" Project="false"/>
+		<Build Solution="MinSizeRel|*" Project="false"/>
+		<Build Solution="RelWithDebInfo|*" Project="false"/>
+	</Project>
+	<Project Path="PACKAGE.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="bb47c5ba-9a8b-31d6-a987-e62550bbbd43">
+		<BuildDependency Project="ALL_BUILD.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<Build Solution="Debug|*" Project="false"/>
+		<Build Solution="Release|*" Project="false"/>
+		<Build Solution="MinSizeRel|*" Project="false"/>
+		<Build Solution="RelWithDebInfo|*" Project="false"/>
+	</Project>
+	<Project Path="Rooter.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="3979de3f-d5f9-38db-b3a0-959f1f22271f">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="_deps/ftxui-build/component.vcxproj"/>
+		<BuildDependency Project="_deps/ftxui-build/dom.vcxproj"/>
+		<BuildDependency Project="_deps/ftxui-build/screen.vcxproj"/>
+	</Project>
+	<Project Path="ZERO_CHECK.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="a297f9c5-63f9-3e46-b127-eb75207ddc95"/>
+	<Project Path="_deps/ftxui-build/component.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="752178d7-bb1f-3b80-b915-c1f1c9ab5055">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="_deps/ftxui-build/dom.vcxproj"/>
+		<BuildDependency Project="_deps/ftxui-build/screen.vcxproj"/>
+	</Project>
+	<Project Path="_deps/ftxui-build/dom.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="3c232ce0-3a38-3e62-bf6f-aacb687bda2d">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="_deps/ftxui-build/screen.vcxproj"/>
+	</Project>
+	<Project Path="_deps/ftxui-build/screen.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="f6800dfd-1237-3570-93cf-9da448930e67">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+</Solution>

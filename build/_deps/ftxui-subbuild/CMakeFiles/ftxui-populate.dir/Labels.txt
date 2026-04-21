@@ -1,0 +1,14 @@
+# Target labels
+ ftxui-populate
+# Source files and their labels
+C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-subbuild/CMakeFiles/ftxui-populate
+C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-subbuild/CMakeFiles/3669ff26625cb5c1a784097410c916f4/ftxui-populate.rule
+C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-subbuild/CMakeFiles/6cdf7839971ddaed81d687f307827848/ftxui-populate-complete.rule
+C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-subbuild/CMakeFiles/e1b00af2b9860ac411fcdfd880570f0f/ftxui-populate-build.rule
+C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-subbuild/CMakeFiles/e1b00af2b9860ac411fcdfd880570f0f/ftxui-populate-configure.rule
+C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-subbuild/CMakeFiles/e1b00af2b9860ac411fcdfd880570f0f/ftxui-populate-download.rule
+C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-subbuild/CMakeFiles/e1b00af2b9860ac411fcdfd880570f0f/ftxui-populate-install.rule
+C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-subbuild/CMakeFiles/e1b00af2b9860ac411fcdfd880570f0f/ftxui-populate-mkdir.rule
+C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-subbuild/CMakeFiles/e1b00af2b9860ac411fcdfd880570f0f/ftxui-populate-patch.rule
+C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-subbuild/CMakeFiles/e1b00af2b9860ac411fcdfd880570f0f/ftxui-populate-test.rule
+C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-subbuild/CMakeFiles/e1b00af2b9860ac411fcdfd880570f0f/ftxui-populate-update.rule

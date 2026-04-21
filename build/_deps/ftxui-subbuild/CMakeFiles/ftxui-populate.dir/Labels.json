@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-subbuild/CMakeFiles/ftxui-populate"
+		},
+		{
+			"file" : "C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-subbuild/CMakeFiles/3669ff26625cb5c1a784097410c916f4/ftxui-populate.rule"
+		},
+		{
+			"file" : "C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-subbuild/CMakeFiles/6cdf7839971ddaed81d687f307827848/ftxui-populate-complete.rule"
+		},
+		{
+			"file" : "C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-subbuild/CMakeFiles/e1b00af2b9860ac411fcdfd880570f0f/ftxui-populate-build.rule"
+		},
+		{
+			"file" : "C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-subbuild/CMakeFiles/e1b00af2b9860ac411fcdfd880570f0f/ftxui-populate-configure.rule"
+		},
+		{
+			"file" : "C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-subbuild/CMakeFiles/e1b00af2b9860ac411fcdfd880570f0f/ftxui-populate-download.rule"
+		},
+		{
+			"file" : "C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-subbuild/CMakeFiles/e1b00af2b9860ac411fcdfd880570f0f/ftxui-populate-install.rule"
+		},
+		{
+			"file" : "C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-subbuild/CMakeFiles/e1b00af2b9860ac411fcdfd880570f0f/ftxui-populate-mkdir.rule"
+		},
+		{
+			"file" : "C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-subbuild/CMakeFiles/e1b00af2b9860ac411fcdfd880570f0f/ftxui-populate-patch.rule"
+		},
+		{
+			"file" : "C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-subbuild/CMakeFiles/e1b00af2b9860ac411fcdfd880570f0f/ftxui-populate-test.rule"
+		},
+		{
+			"file" : "C:/users/thino.ivarsson/Rooter/build/_deps/ftxui-subbuild/CMakeFiles/e1b00af2b9860ac411fcdfd880570f0f/ftxui-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"ftxui-populate"
+		],
+		"name" : "ftxui-populate"
+	}
+}

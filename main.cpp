@@ -1,15 +1,54 @@
 #include <iostream>
 #include <chrono>
+#include <ftxui/dom/elements.hpp>
+#include <ftxui/screen/screen.hpp>
 
 //? Settings
 auto programDuration = std::chrono::seconds(10);
-auto numberIncrement = 100000;
+auto numberIncrement = 1;
+
+bool firstRender = true;
 
 
 auto lastFrameTime = std::chrono::system_clock::now();
 std::chrono::duration<float> programTime = std::chrono::duration<float>(0.0f);
 
 auto currentNumber = 0;
+
+void DoFTXUI(){
+    using namespace ftxui;
+
+
+    Element document = hbox({
+        ftxui::window(text("The window"), text("The element")) | flex,
+    });
+
+
+    auto screen = Screen::Create(
+        Dimension::Full(),
+        Dimension::Fit(document)
+    );
+
+    if(!firstRender){
+        screen.ResetPosition(/*clear=*/true);
+    }
+
+    Render(screen, document);
+
+    screen.Print();
+    firstRender = false;
+}
+
+void printAsciiTitle(){
+    std::cout << R"(
+    :::::::..       ...         ...   ::::::::::::.,:::::: :::::::..
+    ;;;;``;;;;   .;;;;;;;.   .;;;;;;;.;;;;;;;;'''';;;;'''' ;;;;``;;;;
+     [[[,/[[['  ,[[     \[[,,[[     \[[,   [[      [[cccc   [[[,/[[['
+     $$$$$$c    $$$,     $$$$$$,     $$$   $$      $$""""   $$$$$$c
+     888b "88bo,"888,_ _,88P"888,_ _,88P   88,     888oo,__ 888b "88bo,
+     MMMM   "W"   "YMMMMMP"   "YMMMMMP"    MMM     """"YUMMMMMMM   "W"
+    )" << std::endl;
+}
 
 void printProgressBar(){
     int barWidth = 50;
@@ -133,6 +172,8 @@ float getRootThree(float x){
 }
 
 int main(){
+    printAsciiTitle();
+
     while (programTime < programDuration) {
         auto currentTime = std::chrono::system_clock::now();
         auto deltaTime = currentTime - lastFrameTime;
@@ -140,7 +181,7 @@ int main(){
         programTime += deltaTime;
         auto root = getRootOne(currentNumber);
         currentNumber += numberIncrement;
-        printProgressBar();
+        DoFTXUI();
     }
 
     std::cout << "Found " << currentNumber/numberIncrement << " roots in " << programTime.count() << " seconds with an average of " << programTime.count() / (currentNumber/numberIncrement) << " seconds per root at " << numberIncrement << " increment" << std::endl;
@@ -155,7 +196,7 @@ int main(){
         programTime += deltaTime;
         auto root = getRootTwo(currentNumber);
         currentNumber += numberIncrement;
-        printProgressBar();
+        DoFTXUI();
     }
 
     std::cout << "Found " << currentNumber/numberIncrement << " roots in " << programTime.count() << " seconds with an average of " << programTime.count() / (currentNumber/numberIncrement) << " seconds per root at " << numberIncrement << " increment" << std::endl;
@@ -170,7 +211,7 @@ int main(){
         programTime += deltaTime;
         auto root = getRootThree(currentNumber);
         currentNumber += numberIncrement;
-        printProgressBar();
+        DoFTXUI();
     }
 
     std::cout << "Found " << currentNumber/numberIncrement << " roots in " << programTime.count() << " seconds with an average of " << programTime.count() / (currentNumber/numberIncrement) << " seconds per root at " << numberIncrement << " increment" << std::endl;
