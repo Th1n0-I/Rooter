@@ -5,6 +5,8 @@
 #include <ftxui/component/screen_interactive.hpp>
 #include <ftxui/component/component.hpp>
 
+using namespace ftxui;
+
 //? Settings
 auto programDuration = std::chrono::seconds(4);
 auto numberIncrement = 1;
@@ -34,16 +36,7 @@ rootFinder rootFinderThree;
 
 std::list<rootFinder*> rootFinders = {&rootFinderOne, &rootFinderTwo, &rootFinderThree};
 
-void DoFTXUI(){
-    using namespace ftxui;
-    auto screen = ftxui::ScreenInteractive::TerminalOutput();
 
-    screen.Loop(
-        hbox({
-,
-        })
-    );
-}
 
 void printAsciiTitle(){
     std::cout << R"(
@@ -75,6 +68,15 @@ float getRootOne(float x) {
     return sqrt(x);
 }
 
+void runRootFinderOne(){
+    auto startTime = std::chrono::system_clock::now();
+    for (int i = 0; i < 100000000; i++){
+        getRootOne(float(i));
+    }
+    auto endTime = std::chrono::system_clock::now();
+    rootFinderOne.timeToCompletion = std::chrono::duration<float>(endTime - startTime).count();
+}
+
 int getRootTwo(int x){
     int currentRoot = 0;
     while (true){
@@ -83,6 +85,15 @@ int getRootTwo(int x){
         }
         currentRoot++;
     }
+}
+
+void runRootFinderTwo(){
+    auto startTime = std::chrono::system_clock::now();
+    for (int i = 0; i < 100000000; i++){
+        getRootTwo(i);
+    }
+    auto endTime = std::chrono::system_clock::now();
+    rootFinderTwo.timeToCompletion = std::chrono::duration<float>(endTime - startTime).count();
 }
 
 float getRootThree(float x){
@@ -179,6 +190,15 @@ float getRootThree(float x){
     return million + hunderdThousand + tenThousand + thousand + hundred + ten + one + decimalOne + decimalTwo + decimalThree;
 }
 
+void runRootFinderThree(){
+    auto startTime = std::chrono::system_clock::now();
+    for (int i = 0; i < 100000000; i++){
+        getRootThree(float(i));
+    }
+    auto endTime = std::chrono::system_clock::now();
+    rootFinderThree.timeToCompletion = std::chrono::duration<float>(endTime - startTime).count();
+}
+
 float getRoots(float x){
     if (rootFinderOne.isInProgress){
         return getRootOne(x);
@@ -191,10 +211,58 @@ float getRoots(float x){
     }
 }
 
+void DoFTXUI(){
+    auto screen = ftxui::ScreenInteractive::TerminalOutput();
+
+    int count = 0;
+
+    auto rootFinderOneButton = Button("RunRootFinder1", [&] {runRootFinderOne();});
+    auto rootFinderTwoButton = Button("RunRootFinder2", [&] {runRootFinderTwo();});
+    auto rootFinderThreeButton = Button("RunRootFinder3", [&] {runRootFinderThree();});
+    auto exitButton = Button("Quit", screen.ExitLoopClosure());
+
+    auto container = Container::Vertical({
+        rootFinderOneButton->Render(),
+        rootFinderTwoButton->Render(),
+        rootFinderThreeButton->Render(),
+        exitButton->Render(),
+    });
+
+    auto rootFinderOneBox = hbox({
+        rootFinderOneButton->Render(),
+        text("Time: " + std::to_string(rootFinderOne.timeToCompletion) + "s")
+    });
+
+    auto rootFinderTwoBox = hbox({
+        rootFinderTwoButton->Render(),
+        text("Time: " + std::to_string(rootFinderTwo.timeToCompletion) + "s")
+    });
+
+    auto rootFinderThreeBox = hbox({
+        rootFinderThreeButton->Render(),
+        text("Time: " + std::to_string(rootFinderThree.timeToCompletion) + "s")
+    });
+
+    auto renderer = Renderer(container, [&]{
+        return vbox({
+            rootFinderOneBox,
+            rootFinderTwoBox,
+            rootFinderThreeBox,
+            exitButton,
+        });
+    });
+
+    screen.Loop(renderer);
+}
+
 int main(){
     printAsciiTitle();
 
-    for(auto rootFinder : rootFinders){
+    DoFTXUI();
+
+    return 0;
+
+    /*for(auto rootFinder : rootFinders){
         rootFinder->isInProgress = true;
 
         while(programTime < programDuration) {
@@ -217,4 +285,5 @@ int main(){
     }
     DoFTXUI();
     return 0;
+    */
 }
