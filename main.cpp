@@ -2,41 +2,47 @@
 #include <chrono>
 #include <ftxui/dom/elements.hpp>
 #include <ftxui/screen/screen.hpp>
+#include <ftxui/component/screen_interactive.hpp>
+#include <ftxui/component/component.hpp>
 
 //? Settings
-auto programDuration = std::chrono::seconds(10);
+auto programDuration = std::chrono::seconds(4);
 auto numberIncrement = 1;
+auto screenRefreshRate = 1;
 
-bool firstRender = true;
+auto firstScreenRender = true;
+auto lastScreenRenderTime = std::chrono::system_clock::now();
+ftxui::Screen lastFrameScreen = ftxui::Screen::Create(ftxui::Dimension::Full(), ftxui::Dimension::Full());
 
-
+auto screenRefreshInterval = std::chrono::duration<float>(1.0f / screenRefreshRate);
 auto lastFrameTime = std::chrono::system_clock::now();
 std::chrono::duration<float> programTime = std::chrono::duration<float>(0.0f);
-
 auto currentNumber = 0;
+
+class rootFinder {
+    public:
+        bool hasBeenCompleted = false;
+        bool isInProgress = false;
+        float timeToCompletion = 0;
+        int highestNumber = 0;
+        float averageTimePerRoot = 0;
+};
+
+rootFinder rootFinderOne;
+rootFinder rootFinderTwo;
+rootFinder rootFinderThree;
+
+std::list<rootFinder*> rootFinders = {&rootFinderOne, &rootFinderTwo, &rootFinderThree};
 
 void DoFTXUI(){
     using namespace ftxui;
+    auto screen = ftxui::ScreenInteractive::TerminalOutput();
 
-
-    Element document = hbox({
-        ftxui::window(text("The window"), text("The element")) | flex,
-    });
-
-
-    auto screen = Screen::Create(
-        Dimension::Full(),
-        Dimension::Fit(document)
+    screen.Loop(
+        hbox({
+,
+        })
     );
-
-    if(!firstRender){
-        screen.ResetPosition(/*clear=*/true);
-    }
-
-    Render(screen, document);
-
-    screen.Print();
-    firstRender = false;
 }
 
 void printAsciiTitle(){
@@ -50,7 +56,7 @@ void printAsciiTitle(){
     )" << std::endl;
 }
 
-void printProgressBar(){
+/*void printProgressBar(){
     int barWidth = 50;
     float progress = programTime.count() / programDuration.count();
     std::cout << "[";
@@ -61,7 +67,9 @@ void printProgressBar(){
     }
     std::cout << "]\r";
     std::cout.flush();
-}
+}*/
+
+
 
 float getRootOne(float x) {
     return sqrt(x);
@@ -78,61 +86,61 @@ int getRootTwo(int x){
 }
 
 float getRootThree(float x){
-    int million;
-    int hunderdThousand;
-    int tenThousand;
-    int thousand;
-    int hundred;
-    int ten;
-    int one;
-    int decimalOne;
-    int decimalTwo;
-    int decimalThree;
+    float million = 0;
+    float hunderdThousand = 0;
+    float tenThousand = 0;
+    float thousand = 0;
+    float hundred = 0;
+    float ten = 0;
+    float one = 0;
+    float decimalOne = 0;
+    float decimalTwo = 0;
+    float decimalThree = 0;
 
     while(true){
-        if (million * 1000000 * million * 1000000 > x){
+        if (million * 1000000.0f * million * 1000000.0f > x){
             million --;
-            million *= 1000000;
+            million *= 1000000.0f;
             break;
         }
         million ++;
     }
     while(true){
-        if ((million + hunderdThousand * 100000) * (million + hunderdThousand * 100000) > x){
+        if ((million + hunderdThousand * 100000.0f) * (million + hunderdThousand * 100000.0f) > x){
             hunderdThousand --;
-            hunderdThousand *= 100000;
+            hunderdThousand *= 100000.0f;
             break;
         }
         hunderdThousand ++;
     }
     while(true){
-        if ((million + hunderdThousand + tenThousand * 10000) * (million + hunderdThousand + tenThousand * 10000) > x){
+        if ((million + hunderdThousand + tenThousand * 10000.0f) * (million + hunderdThousand + tenThousand * 10000.0f) > x){
             tenThousand --;
-            tenThousand *= 10000;
+            tenThousand *= 10000.0f;
             break;
         }
         tenThousand ++;
     }
     while(true){
-        if ((million + hunderdThousand + tenThousand + thousand * 1000) * (million + hunderdThousand + tenThousand + thousand * 1000) > x){
+        if ((million + hunderdThousand + tenThousand + thousand * 1000.0f) * (million + hunderdThousand + tenThousand + thousand * 1000.0f) > x){
             thousand --;
-            thousand *= 1000;
+            thousand *= 1000.0f;
             break;
         }
         thousand ++;
     }
     while(true){
-        if ((million + hunderdThousand + tenThousand + thousand + hundred * 100) * (million + hunderdThousand + tenThousand + thousand + hundred * 100) > x){
+        if ((million + hunderdThousand + tenThousand + thousand + hundred * 100.0f) * (million + hunderdThousand + tenThousand + thousand + hundred * 100.0f) > x){
             hundred --;
-            hundred *= 100;
+            hundred *= 100.0f;
             break;
         }
         hundred ++;
     }
     while(true){
-        if ((million + hunderdThousand + tenThousand + thousand + hundred + ten * 10) * (million + hunderdThousand + tenThousand + thousand + hundred + ten * 10) > x){
+        if ((million + hunderdThousand + tenThousand + thousand + hundred + ten * 10.0f) * (million + hunderdThousand + tenThousand + thousand + hundred + ten * 10.0f) > x){
             ten --;
-            ten *= 10;
+            ten *= 10.0f;
             break;
         }
         ten ++;
@@ -145,25 +153,25 @@ float getRootThree(float x){
         one ++;
     }
     while(true){
-        if ((million + hunderdThousand + tenThousand + thousand + hundred + ten + one + decimalOne * 0.1) * (million + hunderdThousand + tenThousand + thousand + hundred + ten + one + decimalOne * 0.1) > x){
+        if ((million + hunderdThousand + tenThousand + thousand + hundred + ten + one + decimalOne * 0.1f) * (million + hunderdThousand + tenThousand + thousand + hundred + ten + one + decimalOne * 0.1f) > x){
             decimalOne --;
-            decimalOne *= 0.1;
+            decimalOne *= 0.1f;
             break;
         }
         decimalOne ++;
     }
     while(true){
-        if ((million + hunderdThousand + tenThousand + thousand + hundred + ten + one + decimalOne + decimalTwo * 0.01) * (million + hunderdThousand + tenThousand + thousand + hundred + ten + one + decimalOne + decimalTwo * 0.01) > x){
+        if ((million + hunderdThousand + tenThousand + thousand + hundred + ten + one + decimalOne + decimalTwo * 0.01f) * (million + hunderdThousand + tenThousand + thousand + hundred + ten + one + decimalOne + decimalTwo * 0.01f) > x){
             decimalTwo --;
-            decimalTwo *= 0.01;
+            decimalTwo *= 0.01f;
             break;
         }
         decimalTwo ++;
     }
     while(true){
-        if ((million + hunderdThousand + tenThousand + thousand + hundred + ten + one + decimalOne + decimalTwo + decimalThree * 0.001) * (million + hunderdThousand + tenThousand + thousand + hundred + ten + one + decimalOne + decimalTwo + decimalThree * 0.001) > x){
+        if ((million + hunderdThousand + tenThousand + thousand + hundred + ten + one + decimalOne + decimalTwo + decimalThree * 0.001f) * (million + hunderdThousand + tenThousand + thousand + hundred + ten + one + decimalOne + decimalTwo + decimalThree * 0.001f) > x){
             decimalThree --;
-            decimalThree *= 0.001;
+            decimalThree *= 0.001f;
             break;
         }
         decimalThree ++;
@@ -171,49 +179,42 @@ float getRootThree(float x){
     return million + hunderdThousand + tenThousand + thousand + hundred + ten + one + decimalOne + decimalTwo + decimalThree;
 }
 
+float getRoots(float x){
+    if (rootFinderOne.isInProgress){
+        return getRootOne(x);
+    } else if (rootFinderTwo.isInProgress){
+        return float(getRootTwo(int(x)));
+    } else if (rootFinderThree.isInProgress){
+        return getRootThree(x);
+    } else {
+        return 0;
+    }
+}
+
 int main(){
     printAsciiTitle();
 
-    while (programTime < programDuration) {
-        auto currentTime = std::chrono::system_clock::now();
-        auto deltaTime = currentTime - lastFrameTime;
-        lastFrameTime = currentTime;
-        programTime += deltaTime;
-        auto root = getRootOne(currentNumber);
-        currentNumber += numberIncrement;
-        DoFTXUI();
+    for(auto rootFinder : rootFinders){
+        rootFinder->isInProgress = true;
+
+        while(programTime < programDuration) {
+            auto currentTime = std::chrono::system_clock::now();
+            programTime += currentTime - lastFrameTime;
+            lastFrameTime = currentTime;
+            auto root = getRoots(float(currentNumber));
+            currentNumber += numberIncrement;
+            DoFTXUI();
+        }
+
+        rootFinder->isInProgress = false;
+        rootFinder->hasBeenCompleted = true;
+        rootFinder->timeToCompletion = programTime.count();
+        rootFinder->highestNumber = currentNumber;
+        rootFinder->averageTimePerRoot = rootFinder->timeToCompletion / rootFinder->highestNumber;
+
+        programTime = std::chrono::duration<float>(0.0f);
+        currentNumber = 0;
     }
-
-    std::cout << "Found " << currentNumber/numberIncrement << " roots in " << programTime.count() << " seconds with an average of " << programTime.count() / (currentNumber/numberIncrement) << " seconds per root at " << numberIncrement << " increment" << std::endl;
-
-    programTime = std::chrono::duration<float>(0.0f);
-    currentNumber = 0;
-
-    while (programTime < programDuration) {
-        auto currentTime = std::chrono::system_clock::now();
-        auto deltaTime = currentTime - lastFrameTime;
-        lastFrameTime = currentTime;
-        programTime += deltaTime;
-        auto root = getRootTwo(currentNumber);
-        currentNumber += numberIncrement;
-        DoFTXUI();
-    }
-
-    std::cout << "Found " << currentNumber/numberIncrement << " roots in " << programTime.count() << " seconds with an average of " << programTime.count() / (currentNumber/numberIncrement) << " seconds per root at " << numberIncrement << " increment" << std::endl;
-
-    programTime = std::chrono::duration<float>(0.0f);
-    currentNumber = 0;
-
-    while (programTime < programDuration) {
-        auto currentTime = std::chrono::system_clock::now();
-        auto deltaTime = currentTime - lastFrameTime;
-        lastFrameTime = currentTime;
-        programTime += deltaTime;
-        auto root = getRootThree(currentNumber);
-        currentNumber += numberIncrement;
-        DoFTXUI();
-    }
-
-    std::cout << "Found " << currentNumber/numberIncrement << " roots in " << programTime.count() << " seconds with an average of " << programTime.count() / (currentNumber/numberIncrement) << " seconds per root at " << numberIncrement << " increment" << std::endl;
+    DoFTXUI();
     return 0;
 }
